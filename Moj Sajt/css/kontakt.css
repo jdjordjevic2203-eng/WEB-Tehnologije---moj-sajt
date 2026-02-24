@@ -1,0 +1,276 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*sprecava se sirenje elemenata*/
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-header{
+    position: relative; /*elemnt je na svom mestu, ali mogu da ga uredjujem pomeranjem*/
+    color: #282828;
+
+}
+
+.logo {
+    color: #E296B2;
+    font-weight: 600;
+}
+
+.top-navigation {
+    background-color: #282828;
+    height: 70px;
+    display: flex; /*vodoravno redjamo elemente*/
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+.top-navigation ul {
+    display: flex;
+    list-style: none; /*uklanjamo tacke*/
+    margin: 0px;
+    padding: 0px;
+    gap: 30px;
+}
+
+.top-navigation a {
+    text-decoration: none;
+    color: #E296B2;
+    font-weight: 600; /*debljina slova*/
+}
+
+.hero-section {
+    background-color: #E296B2;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 10%;
+    padding-right: 10%;
+    width: 100%;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    align-items: center;
+    width: 100%;
+    padding-left: 0px;
+    text-align: left;
+}
+
+.hero-left{
+    max-width: 700px;
+    text-align: left;
+}
+
+.hero-content h1 {
+    font-size: 70px;
+    font-weight: 800; /*debljina slova*/
+    line-height: 1; /*spacing izmedju redova*/
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+#kontakt {
+    padding-top: 120px;     
+    padding-bottom: 120px;  
+    padding-left: 10%;      
+    padding-right: 10%;     
+    background-color: #282828;
+    text-align: center;
+}
+
+.kontakt-header h1 {
+    font-size: 40px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #E296B2;
+    margin-bottom: 10px;
+}
+
+.kontakt-header p {
+    font-size: 17px;
+    font-style: italic;
+    color: #facbdc;
+    max-width: 500px;
+    margin: 0 auto 40px auto;
+}
+
+.kontakt-header h1::after { /*pseduo-elemnt*/
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background-color: #E296B2;
+    margin-top: 30px;      
+    margin-bottom: 30px;   
+    margin-left: auto;     
+    margin-right: auto;    
+}
+
+.kontakt-container {
+    max-width: 600px; 
+    margin: 0 auto;
+}
+
+.kontakt-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+
+.kontakt-container input, 
+.kontakt-container textarea {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 10px; 
+    font-size: 16px;
+    outline: none;
+    background-color: #facbdc;
+    font-family: inherit; /*da mi poruka unutra bude istog fonta kao ovi clanovi iznad*/
+}
+
+.dugme {
+    background-color: #E296B2;
+    padding: 15px;
+    border: none;
+    border-radius: 30px; 
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.dugme:hover {
+    background-color: #facbdc;
+    color: #282828;
+}
+
+footer {
+    padding: 15px; 
+    background-color: #E296B2; 
+    color: #282828;
+}
+
+footer p {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    margin: 0;
+    font-size: 14px;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    /* 1. Navigacija - slažemo stavke jednu ispod druge */
+    .top-navigation {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .top-navigation ul {
+        padding: 0;
+        margin-top: 15px;
+        gap: 10px;
+        flex-direction: column; /* Linkovi idu jedan ispod drugog */
+        text-align: center;
+    }
+
+    /* 2. Hero sekcija - smanjujemo tekst da ne "pukne" */
+    .hero-content h1 {
+        font-size: 2rem; /* Smanjujemo sa 3.5rem na 2rem */
+    }
+
+    .hero-slider {
+        height: 400px; /* Nešto niži slajder za mobilni */
+    }
+
+    /* 3. Intro sekcija (Kreativnost/Analitika) */
+    .intro {
+        padding: 40px 5%;
+    }
+
+    .intro h2 {
+        font-size: 1.8rem;
+    }
+
+    /* 4. Portfolio - jedna kolona umesto tri */
+    .portfolio-grid {
+        grid-template-columns: 1fr; /* Slike idu jedna ispod druge */
+    }
+
+    /* 5. Footer - centriramo ga na telefonu */
+    footer p {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    /* 1. Navigacija - logotip iznad linkova */
+    .top-navigation {
+        flex-direction: column;
+        height: auto;
+        padding: 20px 5%;
+        gap: 15px;
+    }
+
+    .top-navigation ul {
+        flex-direction: row; /* Linkovi ostaju u jednom redu ako mogu da stanu */
+        flex-wrap: wrap; /* Ako ne mogu, prelaze u novi red */
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* 2. Hero sekcija - prilagođavanje teksta */
+    .hero-section {
+        height: 250px; /* Nešto niža za kontakt stranicu */
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 40px; /* Smanjeno sa 70px */
+        margin-left: 0;
+    }
+
+    /* 3. Kontakt sekcija - smanjujemo padding da forma ne bude preuska */
+    #kontakt {
+        padding-top: 60px;
+        padding-bottom: 60px;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .kontakt-header h1 {
+        font-size: 28px; /* Smanjujemo naslov "Spremni za sledeći korak?" */
+    }
+
+    /* 4. Forma - polja treba da budu laka za kucanje prstom */
+    .kontakt-container {
+        width: 100%; /* Koristi punu širinu ekrana (minus padding sekcije) */
+    }
+
+    .kontakt-container input, 
+    .kontakt-container textarea {
+        font-size: 16px; /* Sprečava automatski zoom na iPhone-u pri kliku na polje */
+        padding: 12px 15px;
+    }
+
+    .dugme {
+        width: 100%; /* Dugme je lakše pogoditi ako je preko celog ekrana na mobilnom */
+        padding: 18px;
+    }
+}

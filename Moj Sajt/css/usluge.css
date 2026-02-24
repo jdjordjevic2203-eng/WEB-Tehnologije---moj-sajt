@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*sprecava se sirenje elemenata*/
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-header{
+    position: relative; /*elemnt je na svom mestu, ali mogu da ga uredjujem pomeranjem*/
+    color: #282828;
+
+}
+
+.logo {
+    color: #E296B2;
+    font-weight: 600;
+}
+
+.top-navigation {
+    background-color: #282828;
+    height: 70px;
+    display: flex; /*vodoravno redjamo elemente*/
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+.top-navigation ul {
+    display: flex;
+    list-style: none; /*uklanjamo tacke*/
+    margin: 0px;
+    padding: 0px;
+    gap: 30px;
+}
+
+.top-navigation a {
+    text-decoration: none;
+    color: #E296B2;
+    font-weight: 600; /*debljina slova*/
+}
+
+.hero-section {
+    background-color: #E296B2;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 10%;
+    padding-right: 10%;
+    width: 100%;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    align-items: center;
+    width: 100%;
+    padding-left: 0px;
+    text-align: left;
+}
+
+.hero-left{
+    max-width: 700px;
+    text-align: left;
+}
+
+.hero-content h1 {
+    font-size: 70px;
+    font-weight: 800; /*debljina slova*/
+    line-height: 1; /*spacing izmedju redova*/
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+    margin-left: -6px;
+    padding-left: 0;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 20px;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+#usluge {
+    padding-top: 120px;     
+    padding-bottom: 120px;  
+    padding-left: 10%;      
+    padding-right: 10%; 
+    background-color: #282828; 
+    text-align: center;
+}
+
+.usluge-header h1 {
+    font-size: 40px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #E296B2;
+}
+
+.usluge-header h1::after { /*pseduo-element*/
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background-color: #E296B2;
+    margin-top: 30px;      
+    margin-bottom: 30px;   
+    margin-left: auto;     
+    margin-right: auto;    
+}
+
+.usluge-header p {
+    font-size: 17px;
+    font-style: italic;
+    color: #facbdc;
+    max-width: 600px;
+    margin: 0 auto 60px auto;
+}
+
+.flex-list {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.flex-list-item {
+    flex: 1; 
+    padding: 10px;
+}
+
+.item-logo {
+    margin-bottom: 25px;
+}
+
+.item-logo svg {
+    color: #E296B2; 
+}
+
+.flex-list-item h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #E296B2;
+    margin-bottom: 15px;
+}
+
+.flex-list-item p {
+    font-size: 15px;
+    color: #facbdc;
+    line-height: 1.6;
+    text-align: center; 
+}
+
+footer {
+    padding: 15px; 
+    background-color: #E296B2; 
+    color: #282828;
+}
+
+footer p {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    margin: 0;
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* Media Query za mobilne uređaje (ekrani manji od 768px) */
+@media (max-width: 768px) {
+    
+    /* 1. Navigacija - logotip i linkovi idu jedan ispod drugog */
+    .top-navigation {
+        flex-direction: column;
+        height: auto; /* Visina više nije fiksna jer se sadržaj širi */
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .top-navigation ul {
+        gap: 15px;
+        flex-wrap: wrap; /* Ako su linkovi dugački, preći će u novi red */
+        justify-content: center;
+    }
+
+    /* 2. Hero sekcija - smanjujemo ogroman font */
+    .hero-section {
+        height: 300px; /* Nešto niža visina za mobilni */
+        padding-left: 5%;
+        padding-right: 5%;
+        text-align: center;
+    }
+
+    .hero-left {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 40px; /* Smanjeno sa 70px */
+        margin-left: 0;
+    }
+
+    /* 3. Usluge - Flex listu pretvaramo u jednu kolonu */
+    #usluge {
+        padding-top: 60px;
+        padding-bottom: 60px;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .flex-list {
+        flex-direction: column; /* Stavke idu jedna ispod druge */
+        align-items: center;
+        gap: 40px;
+    }
+
+    .flex-list-item {
+        width: 100%;
+        padding: 0;
+    }
+
+    .usluge-header h1 {
+        font-size: 30px;
+    }
+}
